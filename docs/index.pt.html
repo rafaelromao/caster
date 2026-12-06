@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caster — Rafael Romão</title><meta name="description" content="Layout de teclado dividido para português e inglês."><link rel="canonical" href="https://rafaelromao.github.io/caster/index.pt.html"><link rel="alternate" hreflang="en" href="https://rafaelromao.github.io/caster/"><link rel="alternate" hreflang="pt-BR" href="https://rafaelromao.github.io/caster/index.pt.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script defer src="site.js"></script></head>
+<body><header><button id="menu" aria-label="Navegação" aria-controls="toc" aria-expanded="false">☰</button><a href="#caster" aria-label="Início">⌂</a><span class="spacer"></span><button id="theme" aria-label="Alternar tema">◐</button><a href="index.html" lang="en">EN</a><a href="index.pt.html" lang="pt-BR" aria-current="page">PT</a><a href="https://github.com/rafaelromao/caster">GitHub</a></header><aside id="toc" hidden><a class="" href="#variantes-do-caster">Variantes do Caster</a>
+<a class="sub" href="#caster-34">Caster 34</a>
+<a class="sub" href="#magic-caster">Magic Caster</a>
+<a class="" href="#analise-de-desempenho">Análise de desempenho</a>
+<a class="" href="#implementacao">Implementação</a></aside><main><h1 id="caster">Caster</h1>
+<p><strong>Caster</strong> é um layout de teclado dividido para português e inglês, criado por <a href="https://rafaelromao.github.io/">Rafael Romão</a>. Seu objetivo é minimizar os movimentos dos dedos, reduzir os bigramas de um mesmo dedo e a dependência dos dedos mínimos e das colunas centrais, favorecendo a alternância das mãos e os rolls.</p>
+<p>Caster compartilha os objetivos ergonômicos do <a href="https://rafaelromao.github.io/romak/">Romak</a>. Sua variante compacta, <strong>Magic Caster</strong>, preserva as 24 posições principais e utiliza teclas adaptativas, camadas aderentes, teclas de repetição e combos para disponibilizar os demais caracteres.</p>
+<h2 id="variantes-do-caster">Variantes do Caster</h2>
+<h3 id="caster-34">Caster 34</h3>
+<p>A variante convencional utiliza 34 teclas, em um teclado dividido com colunas escalonadas (3×5+2 por mão). As 26 letras têm posições dedicadas. As 24 posições principais seguem a disposição do Magic Caster; as letras restantes e a pontuação ocupam as posições adicionais. H e V são letras literais.</p>
+<pre><code>  w  g  d  l  x    q  p  o  u  ;
+  c  s  t  r  j    k  n  e  a  i
+  v  f  m  h  '    z  b  ,  .  y
+           ® ␣      · ⇧</code></pre>
+<p><code>®</code> = Repetição; <code>␣</code> = Espaço; <code>⇧</code> = One Shot Shift (Shift aderente); <code>·</code> = Sem função atribuída neste diagrama. O One Shot Shift fica no polegar direito externo, na mesma posição do Magic Caster.</p>
+<p><a href="img/caster.svg"><img src="img/caster.svg" alt="Caster 34 — diagrama com o One Shot Shift corrigido" loading="lazy"></a></p>
+<h3 id="magic-caster">Magic Caster</h3>
+<p>Magic Caster é a variante de 24 teclas, projetada para o formato 1333+2: uma tecla por dedo mínimo, três por dedo anelar, médio e indicador, além de duas por polegar. Preserva a distribuição principal das letras e utiliza uma camada de alfas secundária para as letras menos frequentes e os acentos do português.</p>
+<h4 id="alpha-1">Alpha 1</h4>
+<pre><code>     g  d  l          p  o  u
+  c  s  t  r          n  e  a  i
+     f  m  H*         b  ,  .
+           ® ␣      ² ⇧</code></pre>
+<p><code>H*</code> = Tecla Mágica; <code>®</code> = Repetição Alternativa; <code>␣</code> = Espaço (Números ao segurar); <code>²</code> = Alpha 2 aderente (Símbolos ao segurar); <code>⇧</code> = Shift aderente.</p>
+<h4 id="alpha-2">Alpha 2</h4>
+<pre><code>     q  qu x          õ  ó  ú
+  y  z  w  k          ã  é  á  í
+     j  ç  V*         ô  ê  â
+           '  _    ␣  ®</code></pre>
+<p>Alpha 2 é uma camada aderente. <code>V*</code> representa a Tecla Mágica Invertida; o polegar direito externo contém a repetição literal. <code>qu</code> é uma macro e as vogais acentuadas e o <code>ç</code> são acessíveis diretamente. O combo para <code>à</code> também está disponível.</p>
+<h4 id="extensao-do-c-alpha-3">Extensão do Ç (Alpha 3)</h4>
+<p>Digitar <code>ç</code> ativa outra camada aderente, na qual <code>õ</code> e <code>ã</code> ocupam as mesmas posições de Alpha 2. Algumas teclas da camada base permanecem acessíveis por meio de bindings transparentes, facilitando sequências como <code>ção</code> e <code>ções</code> sem reabrir Alpha 2. O firmware também permite reativar Alpha 2 a partir dessa camada.</p>
+<h4 id="teclas-magicas">Teclas mágicas</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tecla</th><th scope="col">Resultado padrão</th><th scope="col">Após vogal</th></tr></thead><tbody><tr><td>Tecla Mágica</td><td>h</td><td>v</td></tr><tr><td>Tecla Mágica Invertida</td><td>v</td><td>h</td></tr></tbody></table></div>
+<h4 id="repeticao-alternativa">Repetição alternativa</h4>
+<p>Magic Caster utiliza as regras conservadoras selecionadas no <a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/docs/magic-caster-alt-repeat-benchmark.md">benchmark</a>. A tecla principal normalmente repete o caractere anterior, com estas exceções selecionadas e regras compartilhadas para acentos:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Entrada anterior</th><th scope="col">Resultado alternativo</th></tr></thead><tbody><tr><td>a</td><td>h</td></tr><tr><td>y</td><td>c</td></tr><tr><td>I maiúsculo com Shift</td><td>'</td></tr><tr><td>v, x, j</td><td>Alpha 2 aderente</td></tr></tbody></table></div>
+<p>A repetição literal está disponível em Alpha 2 quando a ação alternativa não for desejada.</p>
+<h4 id="combos-de-letras">Combos de letras</h4>
+<p>Além de Alpha 2, os seguintes acionamentos simultâneos disponibilizam as letras restantes, conforme documentado no firmware do Magic Caster.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Teclas</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td>d + l</td><td>x</td></tr><tr><td>t + r</td><td>j</td></tr><tr><td>m + H*</td><td>v</td></tr><tr><td>p + o</td><td>q</td></tr><tr><td>n + e</td><td>k</td></tr><tr><td>b + ,</td><td>z</td></tr><tr><td>s + t</td><td>w</td></tr><tr><td>e + a</td><td>y</td></tr><tr><td>, + .</td><td>;</td></tr></tbody></table></div>
+<p>O <a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/docs/magic-caster-chords.md">relatório de frequência de combos</a> discute sobreposições com a digitação natural e compromissos de temporização.</p>
+<h4 id="numeros-e-simbolos">Números e símbolos</h4>
+<p>Segurar Espaço ativa Numbers; segurar Alpha 2 ativa Symbols. O teclado numérico fica na mão direita e a mão esquerda contém parênteses, colchetes e símbolos relacionados. Em Symbols, segurar <code>;</code> ativa Functions e segurar <code>:</code> ativa Macros.</p>
+<p><a href="img/magic-caster.svg"><img src="img/magic-caster.svg" alt="Magic Caster — diagrama das cinco camadas" loading="lazy"></a></p>
+<h2 id="analise-de-desempenho">Análise de desempenho</h2>
+<p>Os resultados foram gerados com o <a href="https://layerbench.github.io/">LayerBench</a>, um analisador de layouts para keymaps complexos. Ambas as análises utilizam o corpus inglês Leipzig news 2023, métricas Layouts Doc, apenas letras e 100.000 símbolos.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Métrica</th><th scope="col">Caster 34</th><th scope="col">Magic Caster</th></tr></thead><tbody><tr><td>Esforço</td><td>418,09</td><td>345,90</td></tr><tr><td>SFB</td><td>0,82%</td><td>0,65%</td></tr><tr><td>SFS</td><td>6,75%</td><td>6,76%</td></tr><tr><td>LSB</td><td>0,70%</td><td>0,00%</td></tr><tr><td>FSB</td><td>0,15%</td><td>0,12%</td></tr><tr><td>HSB</td><td>2,33%</td><td>2,06%</td></tr><tr><td>Alternância</td><td>40,32%</td><td>41,34%</td></tr><tr><td>Rolls</td><td>48,39%</td><td>49,08%</td></tr><tr><td>Onehand</td><td>2,06%</td><td>2,02%</td></tr><tr><td>Redirecionamentos</td><td>6,87%</td><td>5,55%</td></tr><tr><td>Dedo mínimo fora da home row</td><td>4,63%</td><td>0,00%</td></tr><tr><td>Desequilíbrio entre mãos</td><td>5,98%</td><td>1,06%</td></tr><tr><td>Layer taps</td><td>0,00</td><td>5,63</td></tr><tr><td>Extra keys</td><td>0,00</td><td>0,06</td></tr></tbody></table></div>
+<p>Nesta análise, Magic Caster reduz o índice de esforço em aproximadamente 17,3%, elimina os bigramas com estiramento lateral e o uso do dedo mínimo fora da home row e melhora o equilíbrio entre as mãos. Em contrapartida, requer ativações adicionais de camadas. Alpha 1 responde por 94,4% dos acionamentos modelados, Alpha 2 por 5,3% e Symbols por 0,3% (valores arredondados).</p>
+<p>Esses números são resultados do analisador para o corpus e as configurações indicadas, não medições de velocidade real de digitação, conclusões médicas sobre ergonomia ou uma classificação geral entre idiomas. Os layouts diferem nos comportamentos disponíveis e na geometria física. A posição do Shift aderente no Caster 34 foi corrigida; as métricas não foram recalculadas. Os diagramas são esquemáticos, não as imagens originais do LayerBench nem mapas de calor.</p>
+<p><a href="https://layerbench.github.io/">Explore layouts no LayerBench</a>. Os links diretos do Caster e Magic Caster serão adicionados quando disponíveis.</p>
+<h2 id="implementacao">Implementação</h2>
+<p>Magic Caster está implementado junto ao Magic Romak no <a href="https://github.com/rafaelromao/keyboards/tree/feature/magic-caster">repositório keyboards</a>, compartilhando os comportamentos do firmware de números, símbolos, atalhos e fluxos de trabalho com Vim. A implementação Caster é selecionada em tempo de compilação com <code>--layout caster</code>.</p>
+<ul><li><a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/zmk/definitions/layouts/caster.dtsi">Definições do layout ZMK</a></li><li><a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/qmk/users/rafaelromao/definitions/layouts/caster.h">Definições do layout QMK</a></li><li><a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/docs/magic-caster-validation.md">Relatório de validação do firmware</a></li></ul>
+<p>Para conhecer o layout original e seu contexto de criação, veja <a href="https://rafaelromao.github.io/romak/">Romak</a>.</p><footer><a href="https://rafaelromao.github.io/">Rafael Romão</a> · <a href="https://rafaelromao.github.io/romak/">Romak</a> · <a href="https://layerbench.github.io/">LayerBench</a></footer></main></body></html>

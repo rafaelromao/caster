@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caster — Rafael Romão</title><meta name="description" content="A split keyboard layout for Portuguese and English."><link rel="canonical" href="https://rafaelromao.github.io/caster/"><link rel="alternate" hreflang="en" href="https://rafaelromao.github.io/caster/"><link rel="alternate" hreflang="pt-BR" href="https://rafaelromao.github.io/caster/index.pt.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script defer src="site.js"></script></head>
+<body><header><button id="menu" aria-label="Navigation" aria-controls="toc" aria-expanded="false">☰</button><a href="#caster" aria-label="Home">⌂</a><span class="spacer"></span><button id="theme" aria-label="Toggle theme">◐</button><a href="index.html" lang="en" aria-current="page">EN</a><a href="index.pt.html" lang="pt-BR">PT</a><a href="https://github.com/rafaelromao/caster">GitHub</a></header><aside id="toc" hidden><a class="" href="#caster-variants">Caster variants</a>
+<a class="sub" href="#caster-34">Caster 34</a>
+<a class="sub" href="#magic-caster">Magic Caster</a>
+<a class="" href="#performance-analysis">Performance analysis</a>
+<a class="" href="#implementation">Implementation</a></aside><main><h1 id="caster">Caster</h1>
+<p><strong>Caster</strong> is a split keyboard layout for Portuguese and English by <a href="https://rafaelromao.github.io/">Rafael Romão</a>. It aims to minimize finger movement, reduce single-finger bigrams and reliance on the pinkies and inner columns, while supporting natural hand alternation and rolls.</p>
+<p>Caster shares the ergonomic goals of <a href="https://rafaelromao.github.io/romak/">Romak</a>. Its compact variant, <strong>Magic Caster</strong>, keeps the main 24 positions and uses adaptive keys, one-shot layers, repeat keys and chords to make the remaining characters available.</p>
+<h2 id="caster-variants">Caster variants</h2>
+<h3 id="caster-34">Caster 34</h3>
+<p>The conventional variant fits a 34-key column-staggered split keyboard (3×5+2 per hand). All 26 letters have dedicated positions. The main 24 positions are arranged like Magic Caster, with the remaining letters and punctuation on the extra finger keys. H and V are literal letters.</p>
+<pre><code>  w  g  d  l  x    q  p  o  u  ;
+  c  s  t  r  j    k  n  e  a  i
+  v  f  m  h  '    z  b  ,  .  y
+           ® ␣      · ⇧</code></pre>
+<p><code>®</code> = Repeat; <code>␣</code> = Space; <code>⇧</code> = One Shot Shift; <code>·</code> = Unassigned in this diagram. One Shot Shift is on the outer right thumb, in the same position as Magic Caster.</p>
+<p><a href="img/caster.svg"><img src="img/caster.svg" alt="Caster 34 — schematic with corrected One Shot Shift" loading="lazy"></a></p>
+<h3 id="magic-caster">Magic Caster</h3>
+<p>Magic Caster is the 24-key variant, designed for the 1333+2 split format: one key per pinky, three keys per ring, middle and index finger, and two thumb keys per hand. It retains the core letter arrangement and uses a secondary alpha layer for less frequent letters and Portuguese accents.</p>
+<h4 id="alpha-1">Alpha 1</h4>
+<pre><code>     g  d  l          p  o  u
+  c  s  t  r          n  e  a  i
+     f  m  H*         b  ,  .
+           ® ␣      ² ⇧</code></pre>
+<p><code>H*</code> = Magic Key; <code>®</code> = Alternate Repeat; <code>␣</code> = Space (hold for Numbers); <code>²</code> = One Shot Alpha 2 (hold for Symbols); <code>⇧</code> = One Shot Shift.</p>
+<h4 id="alpha-2">Alpha 2</h4>
+<pre><code>     q  qu x          õ  ó  ú
+  y  z  w  k          ã  é  á  í
+     j  ç  V*         ô  ê  â
+           '  _    ␣  ®</code></pre>
+<p>Alpha 2 is a one-shot layer. <code>V*</code> is the Reversed Magic Key, and the outer right thumb is a literal repeat key. <code>qu</code> is a macro; accented vowels and <code>ç</code> are directly accessible. The <code>à</code> combination is also available.</p>
+<h4 id="c-extension-alpha-3">Ç extension (Alpha 3)</h4>
+<p>Typing <code>ç</code> activates another one-shot layer, making <code>õ</code> and <code>ã</code> available on the same positions as in Alpha 2. Selected base keys remain accessible through transparent bindings, allowing sequences such as <code>ção</code> and <code>ções</code> without reopening Alpha 2. The firmware also allows Alpha 2 to be reactivated from this layer.</p>
+<h4 id="magic-keys">Magic keys</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Key</th><th scope="col">Default output</th><th scope="col">After a vowel</th></tr></thead><tbody><tr><td>Magic Key</td><td>h</td><td>v</td></tr><tr><td>Reversed Magic Key</td><td>v</td><td>h</td></tr></tbody></table></div>
+<h4 id="alternate-repeat">Alternate Repeat</h4>
+<p>Magic Caster uses the conservative alternate-repeat rules selected in the <a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/docs/magic-caster-alt-repeat-benchmark.md">benchmark</a>. The main repeat key usually repeats the previous character, with these selected exceptions and shared accent-specific rules:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Previous input</th><th scope="col">Alternate output</th></tr></thead><tbody><tr><td>a</td><td>h</td></tr><tr><td>y</td><td>c</td></tr><tr><td>Shifted I</td><td>'</td></tr><tr><td>v, x, j</td><td>One Shot Alpha 2</td></tr></tbody></table></div>
+<p>A literal repeat is available on Alpha 2 when the alternate action is not desired.</p>
+<h4 id="letter-chords">Letter chords</h4>
+<p>In addition to Alpha 2, the following simultaneous key presses provide the remaining letters, as documented in the Magic Caster firmware branch.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Keys</th><th scope="col">Output</th></tr></thead><tbody><tr><td>d + l</td><td>x</td></tr><tr><td>t + r</td><td>j</td></tr><tr><td>m + H*</td><td>v</td></tr><tr><td>p + o</td><td>q</td></tr><tr><td>n + e</td><td>k</td></tr><tr><td>b + ,</td><td>z</td></tr><tr><td>s + t</td><td>w</td></tr><tr><td>e + a</td><td>y</td></tr><tr><td>, + .</td><td>;</td></tr></tbody></table></div>
+<p>The <a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/docs/magic-caster-chords.md">chord-frequency report</a> discusses overlaps with natural typing and timing trade-offs.</p>
+<h4 id="numbers-and-symbols">Numbers and Symbols</h4>
+<p>Holding Space activates Numbers; holding One Shot Alpha 2 activates Symbols. The number pad is on the right hand and the left hand contains brackets and related symbols. In Symbols, holding <code>;</code> activates Functions and holding <code>:</code> activates Macros.</p>
+<p><a href="img/magic-caster.svg"><img src="img/magic-caster.svg" alt="Magic Caster — five-layer schematic" loading="lazy"></a></p>
+<h2 id="performance-analysis">Performance analysis</h2>
+<p>These results were generated with <a href="https://layerbench.github.io/">LayerBench</a>, a keyboard layout analyzer for complex keymaps. Both analyses use the English Leipzig news 2023 corpus, Layouts Doc metrics, letters only, and 100,000 symbols.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Metric</th><th scope="col">Caster 34</th><th scope="col">Magic Caster</th></tr></thead><tbody><tr><td>Effort</td><td>418.09</td><td>345.90</td></tr><tr><td>Single-finger bigrams (SFB)</td><td>0.82%</td><td>0.65%</td></tr><tr><td>Same-finger skips (SFS)</td><td>6.75%</td><td>6.76%</td></tr><tr><td>Lateral stretch bigrams (LSB)</td><td>0.70%</td><td>0.00%</td></tr><tr><td>FSB</td><td>0.15%</td><td>0.12%</td></tr><tr><td>HSB</td><td>2.33%</td><td>2.06%</td></tr><tr><td>Alternation</td><td>40.32%</td><td>41.34%</td></tr><tr><td>Rolls</td><td>48.39%</td><td>49.08%</td></tr><tr><td>Onehand</td><td>2.06%</td><td>2.02%</td></tr><tr><td>Redirects</td><td>6.87%</td><td>5.55%</td></tr><tr><td>Off-home pinky</td><td>4.63%</td><td>0.00%</td></tr><tr><td>Hand imbalance</td><td>5.98%</td><td>1.06%</td></tr><tr><td>Layer taps</td><td>0.00</td><td>5.63</td></tr><tr><td>Extra keys</td><td>0.00</td><td>0.06</td></tr></tbody></table></div>
+<p>In this analysis, Magic Caster reduces the effort score by approximately 17.3%, eliminates measured lateral stretch bigrams and off-home pinky presses, and improves hand balance. The trade-off is additional layer taps. Alpha 1 accounts for 94.4% of modeled presses, Alpha 2 for 5.3%, and Symbols for 0.3% (rounded).</p>
+<p>These are analyzer results for the specified corpus and configurations, not measured typing speed, a medical ergonomic claim, or a general ranking across languages. The layouts differ in their available behaviors and physical geometry. Caster 34's displayed Shift position has been corrected; the metrics have not been recomputed. The diagrams are schematics, not original LayerBench screenshots or usage heatmaps.</p>
+<p><a href="https://layerbench.github.io/">Explore layouts in LayerBench</a>. Direct share links for Caster and Magic Caster will be added when available.</p>
+<h2 id="implementation">Implementation</h2>
+<p>Magic Caster is implemented alongside Magic Romak in the <a href="https://github.com/rafaelromao/keyboards/tree/feature/magic-caster">keyboards repository</a>, with shared firmware behavior for numbers, symbols, shortcuts and Vim workflows. Select it at build time with <code>--layout caster</code>.</p>
+<ul><li><a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/zmk/definitions/layouts/caster.dtsi">ZMK layout definitions</a></li><li><a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/qmk/users/rafaelromao/definitions/layouts/caster.h">QMK layout definitions</a></li><li><a href="https://github.com/rafaelromao/keyboards/blob/feature/magic-caster/docs/magic-caster-validation.md">Firmware validation report</a></li></ul>
+<p>For the original layout and design background, see <a href="https://rafaelromao.github.io/romak/">Romak</a>.</p><footer><a href="https://rafaelromao.github.io/">Rafael Romão</a> · <a href="https://rafaelromao.github.io/romak/">Romak</a> · <a href="https://layerbench.github.io/">LayerBench</a></footer></main></body></html>
